@@ -114,7 +114,7 @@ bool ReservationService::checkIn(int id, QString& errorMsg) {
         return false;
     }
 
-    if (now.time() > reservation->getEndTime().time()) {
+    if (now > reservation->getEndTime()) {
         // 预约已过期，标记为超时
         ReservationRepository::instance().updateStatus(id, ReservationStatus::Timeout);
         SeatRepository::instance().updateStatus(reservation->getSeatId(), SeatStatus::Available);
