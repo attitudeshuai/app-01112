@@ -1,0 +1,176 @@
+# =============================================================================
+# 座位管理系统 .gitignore
+# =============================================================================
+
+# ==================== 构建输出 ====================
+build/
+cmake-build-*/
+out/
+bin/
+lib/
+release/
+debug/
+*.build/
+
+# ==================== CMake 生成文件 ====================
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+CMakeUserPresets.json
+
+# ==================== IDE 配置 ====================
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# JetBrains (CLion, etc.)
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Qt Creator
+*.user
+*.user.*
+*.autosave
+*.qmlproject.user
+*.qmlproject.user.*
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+# Visual Studio
+*.vs/
+*.sln
+*.vcxproj*
+*.suo
+*.ncb
+*.sdf
+*.opensdf
+*.cachefile
+
+# ==================== Qt 生成文件 ====================
+moc_*.cpp
+moc_*.h
+ui_*.h
+qrc_*.cpp
+*.moc
+Makefile
+*.qm
+
+# ==================== 编译中间文件 ====================
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.app
+*.dSYM/
+*.pdb
+
+# ==================== 数据和日志 ====================
+data/
+logs/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+seat_management.db
+
+# ==================== 系统文件 ====================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ==================== 环境配置 ====================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+*.local
+
+# ==================== 临时文件 ====================
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+*.swp
+*.swo
+*~
+
+# ==================== 测试和覆盖率 ====================
+coverage/
+*.gcda
+*.gcno
+*.gcov
+Testing/
+test-results/
+
+# ==================== 依赖和缓存 ====================
+.cache/
+.ccache/
+*.cache
+node_modules/
+vcpkg_installed/
+
+# ==================== 打包输出 ====================
+*.AppImage
+*.dmg
+*.deb
+*.rpm
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.zip
+*.7z
+dist/
+packages/
+
+# ==================== Docker ====================
+# 不忽略 Dockerfile 和 docker-compose.yml
+# 但忽略 Docker 生成的临时文件
+.docker/
+
+# ==================== 文档生成 ====================
+docs/_build/
+docs/html/
+docs/latex/
+doxygen/
+
+# ==================== 其他 ====================
+*.pid
+*.seed
+*.pid.lock
+.grunt
+.npm
+.yarn

@@ -1,0 +1,100 @@
+# =============================================================================
+# 座位管理系统 Docker Compose 配置
+# 
+# 注意：这是一个 Qt GUI 桌面应用，需要 X11 显示服务器支持
+# =============================================================================
+
+version: '3.8'
+
+services:
+  seat-management:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # 支持多平台构建
+      platforms:
+        - linux/amd64
+        - linux/arm64
+    image: seat-management:latest
+    container_name: seat-management-app
+    
+    # 环境变量配置
+    environment:
+      # X11 显示配置
+      - DISPLAY=${DISPLAY:-:0}
+      # Qt 平台设置
+      - QT_QPA_PLATFORM=xcb
+      - QT_QPA_PLATFORMTHEME=gtk3
+      # 时区设置
+      - TZ=Asia/Shanghai
+      # 语言设置
+      - LANG=C.UTF-8
+      - LC_ALL=C.UTF-8
+    
+    # 卷挂载
+    volumes:
+      # X11 Unix Socket (用于图形显示)
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # 数据持久化
+      - ./data:/app/data
+      # 日志持久化
+      - ./logs:/app/logs
+    
+    # 网络模式 (host 模式便于 X11 通信)
+    network_mode: host
+    
+    # 设备访问 (用于图形加速)
+    devices:
+      - /dev/dri:/dev/dri
+    
+    # 安全设置
+    security_opt:
+      - seccomp:unconfined
+    
+    # 重启策略
+    restart: unless-stopped
+
+# =============================================================================
+# 使用说明
+# =============================================================================
+#
+# === macOS (Apple Silicon / Intel) ===
+# 
+# 1. 安装 XQuartz (X11 服务器):
+#    brew install --cask xquartz
+#
+# 2. 启动 XQuartz，在"偏好设置 -> 安全性"中勾选"允许从网络客户端连接"
+#
+# 3. 重启 XQuartz 或注销重新登录
+#
+# 4. 允许本地连接:
+#    xhost +localhost
+#
+# 5. 设置 DISPLAY 环境变量:
+#    export DISPLAY=host.docker.internal:0
+#
+# 6. 构建并运行:
+#    docker-compose up --build
+#
+# === Linux ===
+#
+# 1. 允许 Docker 访问 X11:
+#    xhost +local:docker
+#
+# 2. 构建并运行:
+#    docker-compose up --build
+#
+# === 多架构构建 ===
+#
+# 1. 启用 buildx:
+#    docker buildx create --use
+#
+# 2. 构建多架构镜像:
+#    docker buildx build --platform linux/amd64,linux/arm64 -t seat-management:latest --push .
+#
+# === 验证 ARM64 支持 ===
+#
+#    docker pull --platform linux/arm64 seat-management:latest
+#    docker run --platform linux/arm64 seat-management:latest --version
+#
+# =============================================================================

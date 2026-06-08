@@ -1,0 +1,60 @@
+# =============================================================================
+# Docker 构建忽略文件
+# 排除不需要复制到 Docker 镜像的文件
+# =============================================================================
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# 构建目录
+build/
+cmake-build-*/
+out/
+
+# IDE 配置
+.idea/
+.vscode/
+*.user
+*.code-workspace
+
+# 数据和日志
+data/
+logs/
+*.db
+*.sqlite
+*.log
+
+# 文档
+docs/
+*.md
+!README.md
+
+# Docker 文件本身
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+*.bak
+
+# 测试
+tests/
+test/
+*.test
+
+# 其他
+LICENSE
+CHANGELOG*
+CONTRIBUTING*

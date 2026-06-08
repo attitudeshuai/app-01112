@@ -1,0 +1,109 @@
+/* 座位管理系统 - 全局样式表 */
+
+/* 基础字体和颜色 */
+* {
+    font-family: "Microsoft YaHei", "SimHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+QMainWindow {
+    background-color: #F3F4F6;
+}
+
+QWidget {
+    font-size: 14px;
+    color: #1F2937;
+}
+
+/* 输入框样式 */
+QLineEdit, QTextEdit, QSpinBox, QDoubleSpinBox, QComboBox, QDateTimeEdit {
+    padding: 8px 12px;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    selection-background-color: #2563EB;
+}
+
+QLineEdit:focus, QTextEdit:focus, QSpinBox:focus, QComboBox:focus, QDateTimeEdit:focus {
+    border-color: #2563EB;
+}
+
+/* 按钮样式 */
+QPushButton {
+    padding: 8px 16px;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    color: #374151;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background-color: #F9FAFB;
+    border-color: #D1D5DB;
+}
+
+QPushButton:pressed {
+    background-color: #F3F4F6;
+}
+
+/* 表格样式 */
+QTableWidget {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    gridline-color: #F3F4F6;
+}
+
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+QTableWidget::item:selected {
+    background-color: #EFF6FF;
+    color: #1F2937;
+}
+
+QHeaderView::section {
+    background-color: #F9FAFB;
+    padding: 10px 8px;
+    border: none;
+    border-bottom: 1px solid #E5E7EB;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* 滚动条样式 */
+QScrollBar:vertical {
+    background-color: #F3F4F6;
+    width: 8px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #D1D5DB;
+    border-radius: 4px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #9CA3AF;
+}
+
+/* 对话框样式 */
+QDialog {
+    background-color: #FFFFFF;
+}
+
+QMessageBox {
+    background-color: #FFFFFF;
+}
+
+/* 工具提示 */
+QToolTip {
+    background-color: #1F2937;
+    color: #FFFFFF;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+}
